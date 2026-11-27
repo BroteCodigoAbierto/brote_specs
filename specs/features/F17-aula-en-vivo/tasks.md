@@ -46,7 +46,7 @@ F16; decidido con el usuario el 2026-11-27)
 - [x] T007 [specs] `docs/arquitectura.md`: sección "Tiempo real (F17)" con el diagrama SSE +
   `POST`, el motor de una instancia, `AULA_EN_VIVO`, presentaciones en PostgreSQL y la fila "Aula
   en vivo" en "Reparto de funciones"
-- [ ] T008 [specs] `contrato/contrato.ts` según `contracts/contrato.md` y `contrato/VERSION` a
+- [x] T008 [specs] `contrato/contrato.ts` según `contracts/contrato.md` y `contrato/VERSION` a
   0.15.0
 - [ ] T009 [P] [back] Crear `feature/F17-aula-en-vivo` desde `main`
 - [ ] T010 [P] [web] Crear `feature/F17-aula-en-vivo` desde `main`

@@ -14,7 +14,7 @@ podman compose up -d
 echo "AULA_EN_VIVO=1" >> .env          # ya viene en .env.example
 npm run bd:migrar && npm run bd:generar
 npm run bd:sembrar                     # cursos de prueba, con "Clase en vivo de prueba"
-node scripts/presentaciones-prueba.ts  # escribe los PDF de prueba en scripts/presentaciones-prueba/
+npm run presentaciones:prueba         # escribe los PDF de prueba en scripts/presentaciones-prueba/
 npm run dev
 
 # brote_web_react
@@ -46,6 +46,10 @@ npx expo start
   móvil.
 
 ### 1.4 Herramientas
+
+- **En Windows**: si la API se arrancó en segundo plano con `npm start`, detener `npm` puede dejar
+  vivo el `node` hijo con el puerto 3000; una API nueva dirá "No se pudo abrir el puerto 3000".
+  Detén ese `node` (Administrador de tareas) antes de volver a arrancarla.
 
 - **Cortar la red**: en la web, DevTools › Network › Offline; en el iPhone, modo avión.
 - **Reiniciar la API**: `Ctrl+C` y `npm run dev` otra vez.
@@ -223,8 +227,8 @@ Sala con diapositivas 1 a 3, la lección "Todo en vivo" y las dos cuentas dentro
   `npm run pruebas` incluye la prueba de que ninguna foto de participante trae una solución en
   claro. Un nombre de cuenta `<b>Hola</b>` se ve tal cual en el panel, el proyector y el
   participante.
-- **Carga**: `npm run carga:en-vivo -- --participantes 100` imprime p50/p95/máx de propagación y
-  de confirmación, respuestas esperadas contra guardadas y errores. Criterio: p95 < 500 ms y
+- **Carga**: `npm run carga:en-vivo -- --participantes 100` (la primera vez crea las cuentas
+  `carga-NNN@brote.test`) imprime p50/p95/máx de propagación y de confirmación, respuestas esperadas contra guardadas y errores. Criterio: p95 < 500 ms y
   < 300 ms, cero perdidas o duplicadas, cero errores. Repetir con 300 y anotar el resultado.
 - **Apagado**: quitar `AULA_EN_VIVO` del `.env` y reiniciar: no hay "En vivo" en el encabezado,
   el Estudio ni "Explorar"; `/vivo/123456` dice `noDisponible`; cursar, crear cursos y aulas

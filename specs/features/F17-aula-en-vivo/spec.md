@@ -253,8 +253,10 @@ Como el ritmo propio, con estas diferencias:
 ### Contar como avance del curso
 
 1. Si la sala lo tiene marcado, al terminar, a cada participante se le registra como completada
-   cada lección cuyas preguntas estuvieron **todas** en la sala, con sus aciertos (una pregunta sin
-   contestar cuenta como fallo; una saltada hace que la lección no cuente).
+   cada lección de un curso publicado cuyas preguntas estuvieron **todas** en la sala, con sus
+   aciertos (una pregunta sin contestar cuenta como fallo; una saltada, o una que el docente no
+   alcanzó a mostrar, hace que la lección no cuente). Las lecciones de un curso en borrador no
+   cuentan, porque el avance solo existe en cursos publicados (F04).
 2. La lección aparece completada en "Mis cursos" y "Mi panel" del participante, como si la
    hubiera hecho solo (F04), y si con eso completó un curso que da insignia, la gana (F08).
 3. Si el participante ya tenía la lección completada, queda el resultado más reciente, como al
@@ -425,7 +427,7 @@ Como el ritmo propio, con estas diferencias:
   rechazan con su mensaje y no aparecen en la lista.
 - [ ] [web] La pantalla de subir explica cómo exportar a PDF desde PowerPoint, Keynote y Google
   Slides.
-- [ ] [backend] Pedir los bytes de una presentación sin ser su docente ni participante de una sala
+- [x] [backend] Pedir los bytes de una presentación sin ser su docente ni participante de una sala
   que la use se rechaza.
 
 ### Crear una sala
@@ -496,7 +498,7 @@ Como el ritmo propio, con estas diferencias:
 - [ ] [web, móvil] Con tres aciertos seguidos, el tercero suma 200 de racha.
 - [ ] [web, móvil] "Ver posiciones" muestra en el proyector a los 5 primeros y a cada participante
   su lugar y sus puntos; al terminar, el proyector muestra el podio.
-- [ ] [backend] Mandar una respuesta con un resultado o unos puntos inventados no cambia los
+- [x] [backend] Mandar una respuesta con un resultado o unos puntos inventados no cambia los
   puntos que da el servidor.
 
 ### Ritmo propio
@@ -571,20 +573,20 @@ Como el ritmo propio, con estas diferencias:
 
 ### Seguridad
 
-- [ ] [backend] Un participante que manda una orden del docente, o un usuario que pide el panel o
+- [x] [backend] Un participante que manda una orden del docente, o un usuario que pide el panel o
   los resultados de una sala que no es suya, recibe un rechazo y la sala no cambia.
-- [ ] [backend] La foto que recibe un participante no trae ninguna solución en claro (la prueba
+- [x] [backend] La foto que recibe un participante no trae ninguna solución en claro (la prueba
   automática lo comprueba con cada tipo).
-- [ ] [backend] Un participante que manda más de 5 mensajes por segundo recibe "Espera un
+- [x] [backend] Un participante que manda más de 5 mensajes por segundo recibe "Espera un
   momento." en los de más y la sala sigue normal.
-- [ ] [backend] Una respuesta con forma inválida (índices fuera de rango, más textos que espacios,
+- [x] [backend] Una respuesta con forma inválida (índices fuera de rango, más textos que espacios,
   textos más largos que el límite) se rechaza sin guardar nada.
 - [ ] [web, móvil] Un nombre o un texto de curso con HTML se ve como texto en el panel, el
   proyector y la vista del participante.
 
 ### Carga
 
-- [ ] [backend] La prueba de carga con 100 participantes en una sala, en una instancia, termina con
+- [x] [backend] La prueba de carga con 100 participantes en una sala, en una instancia, termina con
   p95 de propagación de una orden por debajo de 500 ms, p95 de confirmación de una respuesta por
   debajo de 300 ms, cero respuestas perdidas o duplicadas y cero errores.
 

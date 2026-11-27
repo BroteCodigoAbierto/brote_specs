@@ -37,6 +37,8 @@ metadatos trae `datos` (como `imagen` y `audio`, decisiones 0016 y 0017).
 | `idPresentacion` (`id_presentacion`) | texto → `Presentacion.id` | no | `SetNull`: una presentación solo se borra si sus salas terminaron (lo comprueba el servicio) |
 | `configuracion` | JSONB | sí | `ConfiguracionSala` del contrato |
 | `pasos` | JSONB | sí | `PasoGuardado[]`: la línea de tiempo congelada, con cada actividad completa (1 a 150) |
+| `lecciones` | JSONB | sí | `LeccionQueCuenta[]`: las lecciones de cursos publicados con todas sus preguntas en la sala, por índice de actividad (no de paso: "Repetir pregunta" recorre los pasos) |
+| `imagenes` | texto[] | sí | Los ids de las imágenes de sus actividades: las únicas que sirve la sala |
 | `saltados` | enteros[] | sí | Pasos saltados; no cuentan en ningún resultado. Por defecto `[]` |
 | `secreto` | texto | sí | 32 bytes aleatorios en hex; de él salen las claves de ofuscación |
 | `entradaBloqueada` (`entrada_bloqueada`) | booleano | sí | Por defecto `false` |
@@ -48,7 +50,7 @@ metadatos trae `datos` (como `imagen` y `audio`, decisiones 0016 y 0017).
 | `volteada` | booleano | sí | La tarjeta actual; por defecto `false` |
 | `mostrarRespuestas` (`mostrar_respuestas`) | booleano | sí | La distribución en el proyector antes de revelar |
 | `paginaMaxima` (`pagina_maxima`) | entero | no | La diapositiva más avanzada que mostró el docente |
-| `version` | entero | sí | Sube con cada cambio; va en cada foto y en cada orden |
+| `version` | entero | sí | Sube con cada orden del docente (no con lo que cambia solo); va en cada foto y en cada orden |
 | `creadaEn`, `empezadaEn`, `terminadaEn`, `ultimaOrdenEn` | fecha y hora | `creadaEn` sí | `ultimaOrdenEn` decide cuándo una sala abandonada termina sola |
 
 Índices: `idDocente`; único parcial de `codigo`; `estado` (para la limpieza).
@@ -76,16 +78,16 @@ metadatos trae `datos` (como `imagen` y `audio`, decisiones 0016 y 0017).
 | `posicion` | entero | no | Ritmo propio: en qué lugar de `orden` va |
 | `abiertoEn` (`abierto_en`) | fecha y hora | no | Ritmo propio: cuándo se abrió su paso actual |
 | `empezoEn` (`empezo_en`), `entregadoEn` (`entregado_en`) | fecha y hora | no | Examen: su reloj total sale de `empezoEn` y su tiempo extra |
-| `puntos`, `racha` | entero | sí | Juego; copias de lo que dicen sus respuestas, para la tabla |
-
-Llave: (`idSala`, `idUsuario`). Índice: `idUsuario`.
+Llave: (`idSala`, `idUsuario`). Único: (`idSala`, `numero`). Índice: `idUsuario`. Los puntos y la
+racha no se guardan: se rehacen de las respuestas en el orden de la línea de tiempo, así siguen
+igual tras un reinicio o un "Saltar".
 
 ## RespuestaEnVivo (`respuesta_en_vivo`)
 
 | Campo | Tipo | Obligatorio | Notas |
 |---|---|---|---|
 | `id` | uuid v7 | sí | |
-| `idSala`, `idUsuario` | texto | sí | → `ParticipanteSala` (`Cascade`) |
+| `idSala`, `idUsuario` | texto | sí | → `ParticipanteSala` (llave compuesta, `Cascade`) |
 | `indicePaso` (`indice_paso`) | entero | sí | En `pasos` |
 | `respuesta` | JSONB | sí | `RespuestaActividad` del contrato |
 | `acierto` | booleano | sí | Lo que recalificó el servidor |

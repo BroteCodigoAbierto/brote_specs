@@ -72,63 +72,68 @@ nuevo.
 - [x] T015 [back] `prisma/migrations/*_f17_aula_en_vivo/migration.sql` con `npx prisma migrate
   dev --name f17_aula_en_vivo`, más los `CHECK` y el índice único parcial del código; `npm run
   bd:generar`
-- [ ] T016 [P] [back] `src/servicios/vivo/reloj.ts` (`ahora()` reemplazable) y
+- [x] T016 [P] [back] `src/servicios/vivo/reloj.ts` (`ahora()` reemplazable) y
   `src/servicios/vivo/ofuscacion.ts` (`claveParticipante`, `ofuscar`, `desofuscar`)
-- [ ] T017 [P] [back] `src/servicios/vivo/calificar.ts`: recalificar los 8 tipos (con
+- [x] T017 [P] [back] `src/servicios/vivo/calificar.ts`: recalificar los 8 tipos (con
   `normalizarRespuesta`, `normalizarComando`/`comandoAceptado` y `fichaCorrecta` copiadas de la
   web) y `puntosJuego` con `PUNTOS_JUEGO`
-- [ ] T018 [back] `package.json` (`"pruebas"`) y `src/servicios/vivo/ofuscacion.prueba.ts` y
+- [x] T018 [back] `package.json` (`"pruebas"`) y `src/servicios/vivo/ofuscacion.prueba.ts` y
   `src/servicios/vivo/calificar.prueba.ts` (los casos de cada tipo, iguales a los del cliente)
-- [ ] T019 [P] [back] `src/validacion/vivo.ts`: `CuerpoCrearSala`, `CuerpoUnirse`, `CuerpoOrden`,
+- [x] T019 [P] [back] `src/validacion/vivo.ts`: `CuerpoCrearSala`, `CuerpoUnirse`, `CuerpoOrden`,
   `CuerpoAccionParticipante`, `CuerpoAvanzar` y la presentación (`titulo`, `paginas`)
-- [ ] T020 [back] `src/validacion/vivo.ts`: `validarRespuesta(respuesta, actividad)` para los 8
+- [x] T020 [back] `src/validacion/vivo.ts`: `validarRespuesta(respuesta, actividad)` para los 8
   tipos (forma exacta, rangos, permutaciones, largos)
-- [ ] T021 [P] [back] `src/servicios/progreso.ts`: separar `guardarProgreso` de
+- [x] T021 [P] [back] `src/servicios/progreso.ts`: separar `guardarProgreso` de
   `registrarProgreso` sin cambiar su comportamiento
-- [ ] T022 [back] `src/servicios/vivo/presentaciones.ts`: subir (bytes, `%PDF-`/`%%EOF`, huella,
+- [x] T022 [back] `src/servicios/vivo/presentaciones.ts`: subir (bytes, `%PDF-`/`%%EOF`, huella,
   tope de 30), listar, borrar (409 en uso) y traer bytes con permisos
-- [ ] T023 [back] `src/rutas/vivo/presentaciones.ts` con `express.raw` de 25 MB solo en el `POST`
+- [x] T023 [back] `src/rutas/vivo/presentaciones.ts` con `express.raw` de 25 MB solo en el `POST`
   y las cabeceras de `GET …/archivo`
-- [ ] T024 [P] [back] `package.json`: `pdfjs-dist` (versión fija) y `src/rutas/vivo/pdfjs.ts`
+- [x] T024 [P] [back] `package.json`: `pdfjs-dist` (versión fija) y `src/rutas/vivo/pdfjs.ts`
   (solo `pdf.min.mjs` y `pdf.worker.min.mjs`)
-- [ ] T025 [back] `src/servicios/vivo/salas.ts`: crear (permisos de curso, aula y organización;
+- [x] T025 [back] `src/servicios/vivo/salas.ts`: crear (permisos de curso, aula y organización;
   congelar actividades; código libre; secreto), listar y borrar
-- [ ] T026 [back] `src/servicios/vivo/vistas.ts`: `vistaDocente` y `vistaParticipante` (puras,
+- [x] T026 [back] `src/servicios/vivo/vistas.ts`: `vistaDocente` y `vistaParticipante` (puras,
   con la actividad ofuscada y sin soluciones en claro)
-- [ ] T027 [back] `src/servicios/vivo/motor.ts`: salas activas, rehidratar, cola por sala,
+- [x] T027 [back] `src/servicios/vivo/motor.ts`: salas activas, rehidratar, cola por sala,
   suscriptores y avisos (docente a lo sumo 4 por segundo)
-- [ ] T028 [back] `src/servicios/vivo/motor.ts`: órdenes del ritmo del docente, pausa y
+- [x] T028 [back] `src/servicios/vivo/motor.ts`: órdenes del ritmo del docente, pausa y
   temporizador de cierre
-- [ ] T029 [back] `src/servicios/vivo/motor.ts`: unirse (todas las reglas de la spec) y acciones
+- [x] T029 [back] `src/servicios/vivo/motor.ts`: unirse (todas las reglas de la spec) y acciones
   sobre participantes
-- [ ] T030 [back] `src/servicios/vivo/motor.ts`: respuestas fuera de la cola (hora de llegada,
+- [x] T030 [back] `src/servicios/vivo/motor.ts`: respuestas fuera de la cola (hora de llegada,
   gracia, idempotencia, recalificar, puntos, racha, cerrar al responder todos)
-- [ ] T031 [back] `src/servicios/vivo/motor.ts`: ritmo propio y examen (orden, avanzar, relojes
+- [x] T031 [back] `src/servicios/vivo/motor.ts`: ritmo propio y examen (orden, avanzar, relojes
   con tiempo extra, revisión de 1 s, entrega)
-- [ ] T032 [back] `src/servicios/vivo/salas.ts`: terminar (entregar, resultados y
+- [x] T032 [back] `src/servicios/vivo/salas.ts`: terminar (entregar, resultados y
   `contarComoAvance` con `guardarProgreso`) y `traerResultados`
-- [ ] T033 [P] [back] `src/middleware/eventos.ts` (SSE: cabeceras, `retry`, latido, cierre) y
+- [x] T033 [P] [back] `src/middleware/eventos.ts` (SSE: cabeceras, `retry`, latido, cierre) y
   `src/middleware/limites.ts` (cubetas de fichas)
-- [ ] T034 [back] `src/rutas/vivo/salas.ts`: unirse, salas, vista, eventos, órdenes,
+- [x] T034 [back] `src/rutas/vivo/salas.ts`: unirse, salas, vista, eventos, órdenes,
   participantes, respuestas, avanzar y resultados
-- [ ] T035 [back] `src/rutas/vivo/salas.ts`: `GET …/imagenes/:idImagen` (solo imágenes de su línea
+- [x] T035 [back] `src/rutas/vivo/salas.ts`: `GET …/imagenes/:idImagen` (solo imágenes de su línea
   de tiempo, con las cabeceras de F13)
-- [ ] T036 [back] `src/rutas/vivo.ts` (404 apagado, sesión) y `src/rutas/index.ts`
-- [ ] T037 [back] `src/servidor.ts`: terminar salas vencidas en el intervalo de limpieza
-- [ ] T038 [back] `src/servicios/vivo/motor.prueba.ts`: tiempos, tardías, idempotencia, pausa,
+- [x] T036 [back] `src/rutas/vivo.ts` (404 apagado, sesión) y `src/rutas/index.ts`
+- [x] T037 [back] `src/servidor.ts`: terminar salas vencidas en el intervalo de limpieza
+- [x] T038 [back] `src/servicios/vivo/motor.prueba.ts`: tiempos, tardías, idempotencia, pausa,
   esperar a todos, examen con tiempo extra, rehidratar
-- [ ] T039 [back] `src/servicios/vivo/vistas.prueba.ts`: la foto del participante no trae
+- [x] T039 [back] `src/servicios/vivo/vistas.prueba.ts`: la foto del participante no trae
   ninguna solución en claro, con cada tipo
-- [ ] T040 [P] [back] `scripts/presentaciones-prueba.ts`: los cuatro PDF de prueba, sin paquetes
-- [ ] T041 [P] [back] `scripts/datos-prueba.ts` y `scripts/sembrar-cursos.ts`: el curso "Clase en
+- [x] T040 [P] [back] `scripts/presentaciones-prueba.ts`: los cuatro PDF de prueba, sin paquetes
+- [x] T041 [P] [back] `scripts/datos-prueba.ts` y `scripts/sembrar-cursos.ts`: el curso "Clase en
   vivo de prueba"
-- [ ] T042 [back] `scripts/carga-en-vivo.ts` y `"carga:en-vivo"` en `package.json`
-- [ ] T043 [back] `README.md`: `AULA_EN_VIVO`, `npm run pruebas`, `npm run carga:en-vivo` y los PDF
+- [x] T042 [back] `scripts/carga-en-vivo.ts` y `"carga:en-vivo"` en `package.json`
+- [x] T043 [back] `README.md`: `AULA_EN_VIVO`, `npm run pruebas`, `npm run carga:en-vivo` y los PDF
   de prueba
 
 **Verificación B**: `npx tsc --noEmit && npm run lint`, `npx prettier --check` sobre lo
 cambiado, `npm run pruebas`, `npm run carga:en-vivo -- --participantes 100` (y 300), y los curl de
 quickstart.md (secciones 2, 6, 9 y 12) con dos clientes de prueba.
+
+**Hecho (2026-11-27)**: 50 pruebas en verde; prueba de humo HTTP de 43 comprobaciones (PDF,
+crear, unirse, SSE, órdenes, respuestas, límite, expulsar, terminar, resultados); carga con 100
+participantes: propagación p95 36 ms, confirmación p95 23 ms, 500 de 500 respuestas y 0 errores;
+con 300: 37 ms, 53 ms, 1500 de 1500 y 0 errores (cliente y API en la misma computadora).
 
 ---
 
@@ -248,7 +253,7 @@ Una por criterio de spec.md, con su plataforma. Se marcan aquí y en spec.md.
   rechazan con su mensaje y no aparecen en la lista.
 - [ ] V03 [web] La pantalla de subir explica cómo exportar a PDF desde PowerPoint, Keynote y Google
   Slides.
-- [ ] V04 [backend] Pedir los bytes de una presentación sin ser su docente ni participante de una
+- [x] V04 [backend] Pedir los bytes de una presentación sin ser su docente ni participante de una
   sala que la use se rechaza.
 
 ### Crear una sala
@@ -319,7 +324,7 @@ Una por criterio de spec.md, con su plataforma. Se marcan aquí y en spec.md.
 - [ ] V32 [web, móvil] Con tres aciertos seguidos, el tercero suma 200 de racha.
 - [ ] V33 [web, móvil] "Ver posiciones" muestra en el proyector a los 5 primeros y a cada
   participante su lugar y sus puntos; al terminar, el proyector muestra el podio.
-- [ ] V34 [backend] Mandar una respuesta con un resultado o unos puntos inventados no cambia los
+- [x] V34 [backend] Mandar una respuesta con un resultado o unos puntos inventados no cambia los
   puntos que da el servidor.
 
 ### Ritmo propio
@@ -397,20 +402,20 @@ Una por criterio de spec.md, con su plataforma. Se marcan aquí y en spec.md.
 
 ### Seguridad
 
-- [ ] V64 [backend] Un participante que manda una orden del docente, o un usuario que pide el panel
+- [x] V64 [backend] Un participante que manda una orden del docente, o un usuario que pide el panel
   o los resultados de una sala que no es suya, recibe un rechazo y la sala no cambia.
-- [ ] V65 [backend] La foto que recibe un participante no trae ninguna solución en claro (la prueba
+- [x] V65 [backend] La foto que recibe un participante no trae ninguna solución en claro (la prueba
   automática lo comprueba con cada tipo).
-- [ ] V66 [backend] Un participante que manda más de 5 mensajes por segundo recibe "Espera un
+- [x] V66 [backend] Un participante que manda más de 5 mensajes por segundo recibe "Espera un
   momento." en los de más y la sala sigue normal.
-- [ ] V67 [backend] Una respuesta con forma inválida (índices fuera de rango, más textos que
+- [x] V67 [backend] Una respuesta con forma inválida (índices fuera de rango, más textos que
   espacios, textos más largos que el límite) se rechaza sin guardar nada.
 - [ ] V68 [web, móvil] Un nombre o un texto de curso con HTML se ve como texto en el panel, el
   proyector y la vista del participante.
 
 ### Carga
 
-- [ ] V69 [backend] La prueba de carga con 100 participantes en una sala, en una instancia, termina
+- [x] V69 [backend] La prueba de carga con 100 participantes en una sala, en una instancia, termina
   con p95 de propagación de una orden por debajo de 500 ms, p95 de confirmación de una respuesta
   por debajo de 300 ms, cero respuestas perdidas o duplicadas y cero errores.
 

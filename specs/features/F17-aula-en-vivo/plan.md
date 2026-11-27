@@ -97,13 +97,22 @@ Todo bajo `/vivo` y detrás de `AULA_EN_VIVO`: sin ella, `404` (detalle en
   - `src/rutas/configuracion.ts`: `aulaEnVivo`.
   - `src/rutas/vivo.ts` (monta lo de abajo y devuelve 404 si está apagado),
     `src/rutas/vivo/salas.ts`, `src/rutas/vivo/presentaciones.ts`, `src/rutas/vivo/pdfjs.ts`.
+  - `src/middleware/archivos.ts`: `lectorDeArchivo` de F13, que antes vivía en
+    `src/rutas/editor.ts`, para usarlo también con el PDF.
   - `src/middleware/eventos.ts`: abrir un *stream* SSE (cabeceras, latido de 20 s, `retry`,
     cerrar al irse el cliente).
   - `src/middleware/limites.ts`: cubeta de fichas en memoria por (usuario, sala) y por usuario
     para unirse.
   - `src/servicios/vivo/motor.ts`: salas activas en memoria, cola de órdenes por sala,
     rehidratar, temporizadores, suscriptores y avisos (al docente, como mucho 4 por segundo).
-  - `src/servicios/vivo/vistas.ts`: arma `VistaDocente` y `VistaParticipante` (funciones puras).
+  - `src/servicios/vivo/reglas.ts`: las reglas de cada modo como funciones puras (órdenes, relojes
+    a ritmo propio, momento de una respuesta, racha y posiciones); el motor las aplica.
+  - `src/servicios/vivo/tipos.ts`: cómo vive una sala dentro del motor (`Sala`, `PasoGuardado`,
+    `Participante`, `RespuestaGuardada`).
+  - `src/servicios/vivo/almacen.ts`: la interfaz `Almacen` del motor y su versión con Prisma;
+    `almacenEnMemoria.ts` y `salaDePrueba.ts`, solo para las pruebas.
+  - `src/servicios/vivo/vistas.ts`: arma `VistaDocente` y `VistaParticipante`, los resultados y el
+    avance por lección (funciones puras).
   - `src/servicios/vivo/calificar.ts`: recalificar cada tipo y los puntos (puras).
   - `src/servicios/vivo/ofuscacion.ts`: `claveParticipante`, `ofuscar`, `desofuscar` (puras).
   - `src/servicios/vivo/reloj.ts`: `ahora()` que las pruebas reemplazan.
@@ -116,8 +125,8 @@ Todo bajo `/vivo` y detrás de `AULA_EN_VIVO`: sin ella, `404` (detalle en
   - `src/validacion/vivo.ts`: cada cuerpo de `/vivo` y la forma de cada `RespuestaActividad`.
   - Pruebas: `src/servicios/vivo/*.prueba.ts` y `"pruebas": "node --test \"src/**/*.prueba.ts\""`.
   - `scripts/carga-en-vivo.ts` (`npm run carga:en-vivo`), `scripts/presentaciones-prueba.ts`
-    (genera los PDF de prueba sin paquetes) y el curso "Clase en vivo de prueba" en
-    `scripts/datos-prueba.ts`.
+    (`npm run presentaciones:prueba`: genera los PDF de prueba sin paquetes, en una carpeta que git
+    ignora) y los cursos "Clase en vivo de prueba" e "Insignia en vivo" en `scripts/datos-prueba.ts`.
 - **Validación de entrada**: cada cuerpo con su forma exacta (claves conocidas, tipos, largos con
   `Array.from(texto).length`); una respuesta, además, contra la actividad del paso (índices en
   rango, tantos textos o fichas como espacios, una categoría por elemento, una permutación en
@@ -135,7 +144,13 @@ Todo bajo `/vivo` y detrás de `AULA_EN_VIVO`: sin ella, `404` (detalle en
     lo que llegó antes vale aunque se inserte después.
   - **Órdenes idempotentes**: cada orden lleva la `version` que veía el docente; si ya no es la
     actual, `409` ("La sala cambió. Revisa antes de seguir."). Un doble clic en "Siguiente" no
-    salta dos pasos.
+    salta dos pasos. La versión **solo sube con las órdenes del docente**: lo que cambia solo (el
+    cierre por tiempo o porque contestaron todos) no la sube, para que un "Revelar" pulsado justo
+    cuando la pregunta se cerró sola siga valiendo.
+  - **Orden de las comprobaciones de una respuesta**: la forma contra su actividad (`400`); si ya
+    estaba guardada, lo mismo que la primera vez aunque la pregunta ya cerró (el reintento de una
+    confirmación que se perdió) o `409` "Ya contestaste esta pregunta." si es otra; y al final el
+    momento (`409` "Se acabó el tiempo…", "La sala está en pausa.").
   - **Tiempo**: `terminaEn` absoluto; el `setTimeout` solo anuncia. Pausar guarda `pausadaEn`;
     reanudar suma la pausa a `terminaEn` (y a los relojes de cada participante a ritmo propio).
     A ritmo propio, un reloj de 1 s por sala revisa los tiempos de los conectados; los
@@ -149,7 +164,9 @@ Todo bajo `/vivo` y detrás de `AULA_EN_VIVO`: sin ella, `404` (detalle en
   - **Terminar**: marca la sala, entrega a quien no entregó, calcula resultados y, con
     `contarComoAvance`, llama a `guardarProgreso` por participante y lección completa, en lotes.
   - **Limpieza**: el intervalo de `servidor.ts` también termina las salas vencidas (supuestos de
-    la spec).
+    la spec) y saca de la memoria las terminadas sin nadie conectado. `servidor.ts` también revisa
+    el error de `listen` (Express 5 llama al callback aunque no pudo abrir el puerto).
+  - **Avance**: solo cuentan las lecciones de cursos publicados, porque F04 solo registra esas.
   - `pdfjs-dist` en el backend solo se usa como **archivos estáticos** para la `WebView`: el
     servidor nunca lo importa ni interpreta un PDF.
 

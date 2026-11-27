@@ -108,8 +108,10 @@ Igual que en F16, con `configuracion.aulaEnVivo: boolean`.
 - **Quién**: como la vista.
 - **200** `text/event-stream`, `Cache-Control: no-cache, no-transform`, `X-Accel-Buffering: no`.
   - Al abrir: `retry: 2000` y un evento `vista` con la foto actual.
-  - En cada cambio: `id: {version}`, `event: vista`, `data: {VistaSala en JSON}`. Al docente,
-    como mucho 4 por segundo mientras llegan respuestas.
+  - En cada cambio: `event: vista` y `data: {VistaSala en JSON}`, sin `id`: al volver no se
+    repite historia, el primer evento ya es la foto completa. Al docente, como mucho 4 por segundo
+    mientras llegan respuestas.
+  - `?canal=proyector`: el docente abre dos *streams*, el del panel y el del proyector.
   - Cada 20 s, un comentario `: latido`.
   - `event: fin` y se cierra si lo expulsan (`data: {"error": "…"}`) o si la sala se borra.
   - Un *stream* nuevo del mismo usuario y vista cierra el anterior.
@@ -119,7 +121,8 @@ Igual que en F16, con `configuracion.aulaEnVivo: boolean`.
 
 - **Quién**: su docente. **403** `soloDocente`.
 - **Cuerpo**: `CuerpoOrden`.
-- **200** `{ version }`: la nueva versión de la sala.
+- **200** `{ version }`: la nueva versión de la sala. Solo las órdenes la suben; el cierre por
+  tiempo o porque contestaron todos no.
 - **409** `salaCambio` (`version` no es la actual) u `ordenNoValida` (la orden no aplica en ese
   modo, estado o fase; p. ej. `revelar` en un juego, `anterior` hacia una pregunta o `repetir`
   fuera de la clase guiada).
@@ -141,10 +144,12 @@ Igual que en F16, con `configuracion.aulaEnVivo: boolean`.
   actividad del paso (índices en rango, tantos textos o fichas como espacios, una categoría por
   elemento, permutaciones completas, textos hasta su límite).
 - **200** `RespuestaRespuestaEnVivo`. El servidor recalifica y guarda; si ya tenía esa misma
-  respuesta, devuelve lo mismo sin cambiar nada.
-- **400** `respuestaInvalida`. **409** `tiempoAgotado` (llegó después de `terminaEn` + 500 ms),
-  `yaContestaste` (otra respuesta al mismo paso), `enPausa`, `ordenNoValida` (el paso no es el
-  abierto, o no es una pregunta).
+  respuesta, devuelve lo mismo sin cambiar nada, también si la pregunta ya cerró (es el reintento
+  de una confirmación que se perdió).
+- En orden: **400** `respuestaInvalida`; **409** `yaContestaste` (otra respuesta a un paso que ya
+  contestó); **409** `enPausa`, `tiempoAgotado` (llegó después de `terminaEn` + 500 ms, o el paso ya
+  pasó) u `ordenNoValida` (el paso no es el suyo, o no es una pregunta). En el examen, enviar pasa
+  a la siguiente pregunta.
 
 ### `POST /vivo/salas/:idSala/avanzar`
 

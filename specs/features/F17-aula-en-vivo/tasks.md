@@ -21,6 +21,9 @@ F16; decidido con el usuario el 2026-11-27)
   `PUNTOS_JUEGO`, `MENSAJES_VIVO`, `EN_VIVO_ACTIVIDAD`, `RUTA_PDFJS`, `TIEMPOS_EXTRA`).
 - Nombres de cuenta y textos de los cursos siempre como texto (principio III).
 - Las pruebas automáticas son solo del motor del backend (plan.md, "Pruebas automáticas").
+- En Windows (`core.autocrlf=true`) la copia de trabajo tiene CRLF y `prettier --check` falla
+  en cualquier archivo; se revisa con `npx prettier --check --end-of-line auto`, que compara el
+  contenido que guarda git.
 
 ---
 
@@ -48,10 +51,10 @@ F16; decidido con el usuario el 2026-11-27)
   en vivo" en "Reparto de funciones"
 - [x] T008 [specs] `contrato/contrato.ts` según `contracts/contrato.md` y `contrato/VERSION` a
   0.15.0
-- [ ] T009 [P] [back] Crear `feature/F17-aula-en-vivo` desde `main`
-- [ ] T010 [P] [web] Crear `feature/F17-aula-en-vivo` desde `main`
-- [ ] T011 [P] [movil] Crear `feature/F17-aula-en-vivo` desde `main`
-- [ ] T012 [specs] `npm run contrato:copiar` y `npm run contrato:revisar`; commit `F17: contrato
+- [x] T009 [P] [back] Crear `feature/F17-aula-en-vivo` desde `main`
+- [x] T010 [P] [web] Crear `feature/F17-aula-en-vivo` desde `main`
+- [x] T011 [P] [movil] Crear `feature/F17-aula-en-vivo` desde `main`
+- [x] T012 [specs] `npm run contrato:copiar` y `npm run contrato:revisar`; commit `F17: contrato
   0.15.0` en cada repo de código
 
 **Verificación A**: `npm run contrato:revisar`; `npx prettier --check` sobre lo cambiado; en cada

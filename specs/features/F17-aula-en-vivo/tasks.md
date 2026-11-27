@@ -65,11 +65,11 @@ nuevo.
 
 ## Fase 2 (etapa B): Backend (brote_backend_express)
 
-- [ ] T013 [back] `src/config/entorno.ts` (`aulaEnVivo`), `.env.example` (`AULA_EN_VIVO=1`) y
+- [x] T013 [back] `src/config/entorno.ts` (`aulaEnVivo`), `.env.example` (`AULA_EN_VIVO=1`) y
   `src/rutas/configuracion.ts` (`aulaEnVivo`)
-- [ ] T014 [back] `prisma/schema.prisma`: `Presentacion`, `SalaEnVivo`, `ParticipanteSala`,
+- [x] T014 [back] `prisma/schema.prisma`: `Presentacion`, `SalaEnVivo`, `ParticipanteSala`,
   `RespuestaEnVivo` y sus relaciones en `User`, `Grupo` y `Organizacion` (data-model.md)
-- [ ] T015 [back] `prisma/migrations/*_f17_aula_en_vivo/migration.sql` con `npx prisma migrate
+- [x] T015 [back] `prisma/migrations/*_f17_aula_en_vivo/migration.sql` con `npx prisma migrate
   dev --name f17_aula_en_vivo`, más los `CHECK` y el índice único parcial del código; `npm run
   bd:generar`
 - [ ] T016 [P] [back] `src/servicios/vivo/reloj.ts` (`ahora()` reemplazable) y

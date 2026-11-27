@@ -92,7 +92,9 @@ Igual que en F16, con `configuracion.aulaEnVivo: boolean`.
   propio, su `orden`) o lo reconecta si ya estaba.
 - **400** `codigoInvalido`. **404** `salaNoExiste` (no hay una sala no terminada con ese
   código). **403** `expulsado`, `entradaCerrada` (solo a quien no estaba), `salaLlena`,
-  `soloAula`, `soloOrganizacion`, `esDocente`, `examenEntregado`.
+  `soloAula`, `soloOrganizacion`, `esDocente`.
+- Quien ya entregó un examen entra igual (200): su vista trae `yo.entregado` y su pantalla final,
+  y el cliente muestra `examenEntregado`.
 
 ### `GET /vivo/salas/:idSala/vista`
 

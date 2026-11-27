@@ -49,12 +49,16 @@ feature está en `specs/`; por qué se eligió cada pieza está en
 | Crear y editar cursos, enviar a revisión | sí | no |
 | Importar y exportar cursos en JSON | sí | no |
 | Descargar cursos y cursar sin conexión | no | sí |
+| Crear y manejar salas en vivo, proyector y presentaciones (F17) | sí | no |
+| Unirse a una sala en vivo y participar (F17) | sí | sí (también con QR) |
 
 ## Reglas de comunicación
 
 - Los clientes solo hablan con la API; nunca con la base de datos.
 - La API es REST con JSON. Las rutas, cuerpos y errores de cada endpoint se
   documentan en el `contracts/api.md` de la feature que lo crea.
+- La única conexión que se queda abierta es la de una sala en vivo (F17): baja por SSE
+  y todo lo que sube sigue siendo REST (ver "Tiempo real").
 - Los errores se responden con un formato único: `RespuestaError`
   (`{ error, campos? }`) del contrato, definido en F01.
 - La autenticación la maneja Better Auth dentro del backend, detrás de rutas
@@ -109,6 +113,48 @@ Un trigger limpia la revisión cuando cambia `publicado`, y un `CHECK` rechaza l
 escriba mal. Son reglas en la base porque ese camino no pasa por el backend: es la
 excepción al principio III del plan de F06.
 
+## Tiempo real (F17)
+
+El aula en vivo es opcional: se enciende con `AULA_EN_VIVO=1` en la API, y `GET /configuracion`
+lo dice en `aulaEnVivo`. Sin ella, ninguna ruta de `/vivo` existe y los clientes no muestran
+nada de en vivo (decisión [0021](decisiones/0021-aula-en-vivo-tiempo-real-y-presentador.md)).
+
+```text
+ Docente (web)          Proyector (web)             Participantes (web, móvil)
+  panel ── POST órdenes ──┐    ▲                       │  POST respuestas / avanzar
+                          │    │ SSE: foto + version   │  ▲ SSE (o sondeo del GET de la foto)
+                          ▼    │                       ▼  │
+                ┌────────────────────────────────────────────────┐
+                │ brote_backend_express, UNA instancia            │
+                │ motor de salas en memoria: cola de órdenes por  │
+                │ sala, relojes, suscriptores, recalificar         │
+                └───────────────────────┬────────────────────────┘
+                                        │ escribe antes de anunciar
+                                        ▼
+                 PostgreSQL: sala_en_vivo · participante_sala · respuesta_en_vivo · presentacion
+```
+
+- **Lo que baja**: `GET /vivo/salas/:id/eventos` (SSE). Cada evento es la foto completa de la
+  sala para quien la recibe (docente o participante), con una `version`; al reconectar, el primer
+  evento es la foto actual. Si el *stream* falla tres veces, el cliente sondea
+  `GET /vivo/salas/:id/vista`. La web usa `EventSource`; el móvil, `fetch` de `expo/fetch`.
+- **Lo que sube**: `POST` REST normales (órdenes, respuestas, avanzar), con la validación,
+  `ErrorApi` y `RespuestaError` de siempre. Las órdenes llevan la `version` que veía el docente y
+  las respuestas son únicas por (sala, participante, paso): repetirlas no duplica nada.
+- **Estado**: PostgreSQL es la fuente de verdad; el motor en memoria es el único que escribe y se
+  rehidrata de la base tras un reinicio. El tiempo se guarda como horas absolutas del servidor
+  (`terminaEn`); cada foto lleva `ahora` para que los clientes corrijan el desfase de su reloj.
+- **Una sola instancia**: necesita un proceso de Node persistente (local, servidor propio o
+  contenedor). En la API de Vercel queda apagada: sus funciones cortan las conexiones a los 5
+  minutos y no comparten memoria. Varias instancias pedirían un canal entre ellas (decisión nueva).
+- **Calificar**: el participante recibe cada actividad ofuscada con una clave suya, la califica
+  al instante con los componentes de siempre, y el servidor la recalifica al recibirla; lo que
+  cuenta (puntos, tabla, resultados, F04/F08) es lo del servidor.
+- **Presentaciones**: el PDF del docente va en PostgreSQL (tabla `presentacion`, como `imagen` y
+  `audio`) y se sirve como datos, sin que el servidor lo interprete. Cada cliente lo dibuja con
+  pdf.js endurecido; el móvil, dentro de una `WebView`, con pdf.js servido por la propia API
+  (`RUTA_PDFJS`), así funciona también en una red sin internet.
+
 ## Contrato compartido
 
 ```text
@@ -133,3 +179,7 @@ brote_mobile_expo:     npx expo start       → app en Expo Go / emulador
 
 El móvil en un teléfono físico no puede usar `localhost`: usa la IP de la
 computadora en la red local (se configura en su `.env`).
+
+El aula en vivo (F17) necesita `AULA_EN_VIVO=1` en el `.env` de la API (ya viene en
+`.env.example`). Las pruebas del motor se corren con `npm run pruebas` y la prueba de carga
+con `npm run carga:en-vivo` en el backend.

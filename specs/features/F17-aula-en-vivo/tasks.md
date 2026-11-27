@@ -43,7 +43,7 @@ F16; decidido con el usuario el 2026-11-27)
 - [x] T006 [specs] `docs/diseno.md` secciones 2 y 5: tokens `proyector1`, `proyector2` y
   `proyectorCuerpo`; patrones "Sala en vivo del docente", "Proyector", "Vista del participante",
   "Unirse" y "Armar una sala"; iconos de en vivo
-- [ ] T007 [specs] `docs/arquitectura.md`: sección "Tiempo real (F17)" con el diagrama SSE +
+- [x] T007 [specs] `docs/arquitectura.md`: sección "Tiempo real (F17)" con el diagrama SSE +
   `POST`, el motor de una instancia, `AULA_EN_VIVO`, presentaciones en PostgreSQL y la fila "Aula
   en vivo" en "Reparto de funciones"
 - [ ] T008 [specs] `contrato/contrato.ts` según `contracts/contrato.md` y `contrato/VERSION` a

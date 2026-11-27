@@ -130,6 +130,15 @@ layout raíz antes de ocultar el splash. Código: `--fuente-codigo` en la web
 
 En la web los tamaños van en `rem` (16 px = 1 rem).
 
+**Proyector** (F17, solo web): la vista del proyector se lee a varios metros, así que tiene sus
+propios tamaños. Contraste ≥ 7:1 en los dos modos; el proyector no usa vidrio.
+
+| Token | Tamaño / interlínea | Peso | Espaciado | Uso |
+|---|---|---|---|---|
+| `proyector1` | 64 / 72 | 800 | -2 | El código de la sala, el tiempo, el lugar en el podio |
+| `proyector2` | 40 / 48 | 700 | -1 | La consigna de una pregunta, el título de la sala |
+| `proyectorCuerpo` | 28 / 36 | 500 | -0.3 | Opciones, texto de la teoría, nombres, conteos |
+
 ### 2.3 Espacio, radios y medidas
 
 | Espacio | `1` | `2` | `3` | `4` | `5` | `6` | `7` | `8` | `9` |
@@ -254,6 +263,14 @@ Existen con el mismo nombre y las mismas props en los dos clientes (web en
 | `BotonGrabar` | `estado` (`listo`, `grabando`, `conGrabacion`), `segundos`, `deshabilitado`, `alPulsar` | F14. `Boton` `secundario` con `Mic` "Grabarme" (o "Volver a grabarme" con grabación); grabando, `Square` "Detener" y al lado "Grabando… 0:05 de 0:30" en `nota` `textoSuave`, con un punto de 8 px en `error` que late (`lento`); con "reducir movimiento", quieto. Nombre: "Grabarme", "Detener la grabación" o "Volver a grabarme". "Grabando" (al empezar) y "Grabación lista" (al terminar) se anuncian (`aria-live="polite"` / `accessibilityLiveRegion`, y en iOS `announceForAccessibility`) |
 | `FraseEscuchar` | `frase`, `idioma`, `oculta` | La frase de escuchar y repetir (F14), en `titulo2`, centrada, partida en renglones sin cortarse (`overflow-wrap: anywhere` en la web). Marcada con `ETIQUETA_VOZ[idioma]` (web `lang`, iOS `accessibilityLanguage`) para que el lector de pantalla la lea con su voz de ese idioma. Oculta: "El texto aparece al comprobar." en `cuerpo` `textoSuave`, y la frase no se dibuja (tampoco está en el árbol de accesibilidad). Siempre como texto |
 | `EstadoAudio` | `estado` (`noCargo`) | El audio que no cargó (F14): `VolumeX` de 20 px en `textoTenue` y "No se pudo cargar el audio" en `nota` `textoSuave`, en una fila, debajo de los botones. Se anuncia (`role="status"` / `accessibilityLiveRegion="polite"`) |
+| Componentes de actividad (cambian, F17) | `enVivo` | Opcional; sin ella, cada actividad se porta como siempre. `enVivo` = `{ retroalimentacion, revelada, bloqueada, respuestaInicial, alResponder, volteada }`. **Preguntas** (las de `EN_VIVO_ACTIVIDAD` en `"pregunta"`): al pulsar "Comprobar" (en el examen, "Enviar respuesta") llaman a `alResponder` con la `RespuestaActividad` del contrato. `retroalimentacion` `"inmediata"` (ritmo propio): como en una lección, con "Continuar". `"alRevelar"` (clase guiada y juego): al comprobar, la actividad queda de solo lectura con su selección en `seleccionada` y la barra inferior `neutro` dice "Respuesta enviada", sin botón; con `revelada`, muestra el resultado como al comprobar en una lección, sin "Continuar". `"alTerminar"` (examen): como `"alRevelar"` con "Respuesta guardada", y nunca muestra el resultado. `bloqueada` (pausa o tiempo agotado): no se puede elegir, escribir ni mover nada, y "Comprobar" se deshabilita. `respuestaInicial`: ya la contestó (al volver a la sala): empieza en el estado de "enviada" (o de "revelada") con esa respuesta. **Contenido** (teoría y tarjeta): con `retroalimentacion` distinta de `"inmediata"` no tienen barra inferior (avanza el docente); la tarjeta obedece a `volteada` y no se voltea al pulsarla |
+| `Temporizador` | `terminaEn`, `desfase`, `total`, `pausado`, `tamano` (`normal`, `proyector`) | El tiempo restante de una pregunta o de un examen (F17), con la hora del servidor: `terminaEn` en ms y `desfase` = hora del servidor − hora del dispositivo. Píldora `Superficie` con `Timer` de 20 px y el tiempo en `titulo3` (`0:12`; `12:30` en un examen) y, debajo, "Quedan 12 segundos" (o "Quedan 12 minutos") en `nota` `textoSuave`, que también es su nombre accesible. Bajo la píldora, una barra de 6 px, radio `pildora`, en `primario`, que se vacía (`total` es el tiempo completo, para calcularla). En los últimos 10 s: `AlarmClock`, número y barra en `error` y la nota "Últimos segundos": el color nunca es la única pista. `pausado`: `Pause`, "En pausa" y la barra quieta. Se anuncia (`aria-live="polite"` / `accessibilityLiveRegion` y en iOS `announceForAccessibility`) al aparecer y a los 60, 30, 10 y 5 s; en un examen, a los 30, 10, 5 y 1 min. Con "reducir movimiento", la barra cambia a saltos, sin transición. Sin `terminaEn` no se dibuja. `proyector` (solo web): el número en `proyector1` y la barra de 12 px |
+| `EstadoSala` | `estado` (`espera`, `enviada`, `guardada`, `pausa`, `cerrada`, `reconectando`, `sinConexion`, `entregado`) | La banda de la vista del participante (F17): un `Aviso` `info` (en `sinConexion`, `calido`) con su icono y su texto: `Hourglass` "Esperando a que empiece…", `Send` "Respuesta enviada", `CircleCheck` "Respuesta guardada" (en `textoSuave`, nunca en `brote`: no dice si acertó), `Pause` "En pausa", `Lock` "Se acabó el tiempo de esta pregunta.", `RefreshCw` "Reconectando…" (gira en `lento`; quieto con "reducir movimiento"), `WifiOff` "Sin conexión. Seguiremos cuando vuelva." y `Flag` "Tu examen se entregó". Se anuncia al cambiar |
+| `CampoCodigoSala` | `valor`, `alCambiar`, `alEnviar`, `error`, `deshabilitado` | El código de 6 dígitos (F17): `CampoTexto` con la etiqueta "Código de la clase", teclado numérico (`inputMode="numeric"` y `autoComplete="one-time-code"` en la web; `keyboardType="number-pad"` en el móvil), que quita al escribir lo que no sea dígito y no pasa de 6. El texto en `titulo2`, centrado y con espaciado de 4 px. Enter (o la tecla de enviar) con 6 dígitos llama a `alEnviar` |
+| `PosicionPropia` | `lugar`, `total`, `puntos`, `racha`, `ultimos`, `tamano` (`normal`, `grande`) | El lugar del participante en un juego (F17): `Superficie` con `Trophy` en un círculo `primarioSuave`, "Lugar {lugar} de {total}" en `titulo2` (`display` en `grande`), "{puntos} puntos" en `cuerpo` y, con racha de 2 o más, `Insignia` `acento` con `Flame` "Racha de {racha}". `ultimos`: lo de la última pregunta, "+{n}" en `broteFuerte` o "+0" en `textoSuave`, con el bono de racha aparte ("+{b} de racha"). Se anuncia al cambiar |
+| `VisorDiapositiva` | `idPresentacion`, `pagina`, `paginas`, `paginaMaxima`, `siguiendo`, `paginaPresentador`, `alCambiarPagina`, `alSeguir`, `tamano` (`normal`, `proyector`) | Una página del PDF de la sala (F17), con su proporción, radio `medio` y fondo `vidrioOpaco`. Cargando: el fondo con un `IndicadorCarga` chico. No cargó: `ImageOff` de 24 px y "No se pudo mostrar esta diapositiva" en `nota` `textoSuave`, con `Boton` `secundario` chico "Reintentar". Su nombre accesible es "Diapositiva {n} de {total}" seguido del texto de la página. Debajo, "{n} / {total}" en `nota` entre `ChevronLeft` y `ChevronRight` (botones `fantasma` de 44 px, hasta `paginaMaxima`). Sin `siguiendo`, arriba, un `Aviso` `info` "El presentador va en la diapositiva {n}" con `Boton` `secundario` chico "Seguir al presentador". Web: `canvas` con pdf.js y las flechas del teclado con el foco en el visor. Móvil: `WebView` con pdf.js y deslizar hacia los lados (el gesto es de la app, no de la `WebView`). `proyector` (solo web): la página llena la pantalla, sin controles |
+| `ActividadEnVivo` | `paso`, `clave`, `enVivo`, `alContinuar` | Una actividad en una sala (F17): desofusca `paso.actividadOfuscada` con `clave` y monta el componente del registro (sección 6) con `enVivo`. Las imágenes se piden por la ruta de la sala (`ContextoImagenes`). Si no se puede desofuscar o el tipo no está en el registro: `ErrorCarga` "No se pudo mostrar esta actividad." sin "Reintentar" |
+| `EscanerQR` (móvil) | `alLeer`, `alCancelar` | La cámara a pantalla completa (F17), con un marco cuadrado de 240 px de esquinas `vidrioBorde`, "Apunta al QR del proyector" en `cuerpo` sobre una `Superficie` `solido` arriba, y "Escribir el código" (`Boton` `secundario`) abajo. Lee solo QR: un enlace `…/vivo/{código}` o 6 dígitos solos. Uno que no es de una sala: `Aviso` `error` "Este QR no es de una sala de Brote." y sigue leyendo. Sin permiso: `Aviso` `info` "Brote no tiene permiso para usar la cámara. Puedes escribir el código." con `accion` "Abrir ajustes" |
 
 ### Editor (solo web)
 
@@ -286,6 +303,25 @@ los dos clientes".
 | `PesoArchivos` | `peso`, `maximo`, `texto` | "{texto}: {x} de {máximo} MB" en `nota` `textoSuave` (F13, antes `PesoImagenes`); si pasa del máximo, en `error` con `CircleAlert`. Cuenta imágenes y audios (F14): "Archivos de esta lección" en el lienzo y "Archivos del curso" en el mapa |
 | `CampoAudio` | `id`, `etiqueta`, `ayuda`, `valor`, `alCambiar`, `alElegirArchivo`, `error`, `mostrarErrores`, `deshabilitado` | El audio de la frase de escuchar y repetir (F14), como `CampoImagen`. Vacío: `Boton` `secundario` chico "Elegir audio" con `FileAudio` y la nota "MP3, M4A o WAV de hasta 30 segundos y 5 MB." en `nota` `textoSuave`. Subiendo: un `IndicadorCarga` chico y "Subiendo audio…". Con audio: un `BotonEscuchar` chico ("Escuchar", o "Detener" mientras suena), "0:04 · 86 KB" en `nota` y "Cambiar" y "Quitar" (`fantasma` chico; "Quitar" no pide confirmación). La ayuda va debajo, como en `CampoTexto`; el error, debajo de todo, con icono. El `<input type="file">` acepta `audio/*,.mp3,.m4a,.wav` y está oculto |
 | `CampoCasilla` | `id`, `etiqueta`, `ayuda`, `valor`, `alCambiar`, `deshabilitado` | Una casilla (F14): `<input type="checkbox">` nativo de 20 px con `accent-color: primario`, la etiqueta a su derecha en `cuerpo`, la ayuda debajo como en `CampoTexto` (enlazada con `aria-describedby`) y el anillo de foco de la sección 7. Toda la fila mide al menos 44 px. "Mostrar el texto desde el inicio" |
+
+### Aula en vivo del docente (solo web)
+
+Crear y manejar salas, y el proyector, solo existen en la web (decisión 0003), así que estos
+componentes no tienen par en el móvil, como los del editor.
+
+| Componente | Props clave | Notas |
+|---|---|---|
+| `CodigoSala` | `codigo`, `enlace`, `tamano` (`panel`, `proyector`) | El código y el QR de una sala (F17). El código partido en dos grupos ("482 913") en `titulo1` (`proyector1` en `proyector`), con `Boton` `fantasma` chico `Copy` "Copiar enlace" en `panel`. El QR, SVG con `uqr`, en módulos `texto` sobre `vidrioOpaco` con margen de 4 módulos, de 160 px (`panel`) o 360 px (`proyector`), con nombre accesible "QR para entrar a la sala". El enlace, sin `https://`, en `nota` (`proyectorCuerpo` en `proyector`) |
+| `ListaParticipantes` | `participantes`, `modo`, `alAccion` | Los participantes en el panel (F17). Una fila por cada uno, por número: punto de 8 px y "Conectado" o "Desconectado" en `nota` (el color no es la única pista), el nombre real en `cuerpo` y, si está oculto, `Insignia` `neutro` con `EyeOff` "Oculto como Participante {n}". Según el modo: `Check` "Contestó" (ritmo del docente), "Paso {n} de {t}" y "{a} de {p}" (ritmo propio), "Entregó" (examen), puntos (juego). A la derecha, `Boton` `fantasma` chico `Ellipsis` "Acciones para {nombre}" que abre un menú `Superficie` `solido`: "Ocultar nombre" / "Mostrar nombre", "Tiempo extra" (ritmo propio y examen: 0, 25, 50 o 100 %) y "Expulsar" (en `error`, con `Dialogo`). Vacía: "Todavía no entra nadie." en `textoSuave` |
+| `BarraControlesDocente` | `vista`, `alOrden`, `enviando` | Los controles de la fase actual (F17), en una `Superficie` pegajosa abajo del panel. Un solo `Boton` primario, la acción que sigue: "Empezar" (`Play`), "Siguiente" (`ChevronRight`), "Revelar respuesta" (`Eye`), "Ver posiciones" (`Trophy`) o "Terminar sala" al final. Los demás, `secundario` chicos: "Anterior", "Saltar" (`SkipForward`), "Cerrar respuestas" (`Lock`), "Mostrar respuestas" (`ChartBar`), "Repetir pregunta" (`Repeat`), "Voltear" (`RotateCw`) y "Pausar"/"Reanudar" (`Pause`/`Play`). Solo aparecen los que valen en ese modo y fase (spec, "Controles del docente"). `enviando`: el botón pulsado con indicador y los demás deshabilitados. Al cambiar de fase, el foco pasa al primario |
+| `DistribucionRespuestas` | `actividad`, `distribucion`, `revelada`, `tamano` (`panel`, `proyector`) | Cómo contestaron (F17). "{c} de {n} contestaron" con `Users`. En opción múltiple y grafo de commits, una barra por opción, en el orden del autor: el texto (o la miniatura) de la opción, una barra de 12 px (24 en `proyector`) en `primario` proporcional y "{n} · {p} %". Con `revelada`, la correcta en `broteFuerte` con `CircleCheck` y "Correcta", y las demás en `textoTenue`. En los demás tipos, una sola barra de aciertos ("{p} % acertó") y, con `revelada`, "Respuesta correcta:" y la respuesta en texto, como en `BarraRespuesta` |
+| `TablaPosiciones` | `posiciones`, `maximo`, `tamano` (`panel`, `proyector`) | Los primeros lugares del juego (F17). Una fila por lugar: el número en un círculo (`primario` el 1.º, `primarioSuave` los demás), el nombre (ya con "Participante {n}" si está oculto), los puntos a la derecha y, con racha de 2 o más, `Flame` con el número. `maximo` filas (5 en el proyector; todas en el panel). Las filas entran de abajo hacia arriba en `medio`; con "reducir movimiento", sin animación |
+| `Podio` | `posiciones` | El final del juego en el proyector (F17): los 3 primeros en columnas de vidrio opaco de alto 100 %, 72 % y 52 % (el 1.º al centro), con `Trophy`, el lugar en `proyector1`, el nombre en `proyector2` y los puntos. Aparecen del 3.º al 1.º en `lento`; con "reducir movimiento", todos a la vez y sin desplazamiento. Con menos de 3 participantes, solo los que hay |
+| `TarjetaSala` | `sala` | Una sala en "En vivo" del Estudio (F17). `Superficie` que es enlace: el título en `titulo3`, `Insignia` del modo (`Radio` Clase guiada, `Gamepad2` Juego, `Footprints` Ritmo propio, `ClipboardCheck` Examen), `Insignia` del estado (`neutro` "En espera", `primario` "En curso", `acento` "En pausa", `neutro` `Flag` "Terminada"), el aula u organización si tiene, "{n} participantes" y la fecha en `nota`. Abre el panel; terminada, sus resultados |
+| `TarjetaPresentacion` | `presentacion`, `alBorrar` | Una presentación (F17). `Superficie` con `Presentation` en un círculo `primarioSuave`, el título en `titulo3`, "{n} páginas · {peso}" en `nota` y `Boton` `fantasma` chico "Borrar" (con `Dialogo`; con `aria-disabled` y la nota "La usa una sala sin terminar" si está en uso) |
+| `CampoPdf` | `id`, `valor`, `alElegir`, `estado` (`vacio`, `leyendo`, `listo`, `subiendo`), `error` | El PDF al subir una presentación (F17), como `CampoImagen`. Vacío: `Boton` `secundario` chico `FileUp` "Elegir PDF" y "PDF de hasta 25 MB y 200 páginas." en `nota`. Leyendo: `IndicadorCarga` chico "Leyendo el PDF…". Listo: la página 1 (160 px de ancho) con "{n} páginas · {peso}" y "Cambiar". Subiendo: "Subiendo…". El error debajo, como en `CampoTexto`. Debajo de todo, la ayuda de cómo exportar a PDF desde PowerPoint, Keynote y Google Slides en `nota` `textoSuave`. El `<input type="file">` acepta `application/pdf,.pdf` y está oculto |
+| `PasoLinea` | `numero`, `paso`, `tiempo`, `alCambiarTiempo`, `alQuitar`, orden, `error` | Un paso de la línea de tiempo al armar una sala (F17), como `BloqueActividad`: `Superficie` con el número, el icono (`Presentation` diapositiva, o el de su tipo, sección 6), "Diapositiva {n}" o el tipo y el inicio de su texto, el título de la lección en `nota`, un `CampoSelector` chico de tiempo ("Sin límite", 10 s … 5 min) en las preguntas, `BotonesOrden` y "Quitar" (`fantasma` chico). Con `error`, borde `error` y el mensaje debajo |
+| `TablaResultados` | `columnas`, `filas`, `orden` | Una tabla de resultados (F17): `<table>` dentro de una `Superficie`, encabezados en `seccion`, filas de 44 px separadas por `borde`, números a la derecha. Se desplaza hacia los lados en pantallas angostas. Los porcentajes van con número y una barra de 6 px |
 
 **Iconos**: [Lucide](https://lucide.dev), `lucide-react` en la web y
 `lucide-react-native` en el móvil. Trazo 2, tamaño 20 (16 en insignias, 24 en
@@ -371,6 +407,72 @@ degradado índigo → violeta, seguido de "Brote" en `titulo3` peso 800.
   o "Lección guardada" en `nota`, "Probar lección" (`secundario`, `Play`) y
   "Guardar lección" (primario). Debajo, una rejilla de `anchoPaleta`, el resto y
   `anchoInspector`.
+- **En vivo del Estudio** (web, F17): la pestaña "En vivo" (`Radio`) del Estudio, con dos
+  secciones con su título en `seccion` y sus propios estados: "Salas", con "Nueva sala" (`Boton`
+  primario chico con `Plus`) a la derecha del título y `TarjetaSala` en la rejilla de "Listas de
+  tarjetas", y "Presentaciones", con "Subir presentación" (`secundario` chico con `FileUp`) y
+  `TarjetaPresentacion`. "Subir presentación" abre un `Dialogo` (`varianteConfirmar` `primario`,
+  "Guardar") con `CampoPdf` y `CampoTexto` "Título". En la tarjeta de cada aula, "Clase en vivo"
+  (`secundario` chico con `Radio`).
+- **Armar una sala** (web, F17), en el marco: arriba, `Boton` `enlace` chico "Estudio" con
+  `ArrowLeft`. Una `Superficie` "Datos" (título, modo como cuatro opciones de radio con su
+  icono y una línea que lo explica, aula y organización); una "Contenido" con dos columnas (dos
+  filas en pantallas angostas): "Del curso" (`CampoSelector` del curso y sus lecciones, cada una
+  con "Agregar lección" y sus actividades con "Agregar"; las que no sirven, con `Insignia` `neutro`
+  "No disponible en vivo" y sin botón) y "De la presentación" (`CampoSelector` y "Agregar
+  diapositivas" de la N a la M); una "Línea de tiempo" con los `PasoLinea` y, con "Contar como
+  avance del curso", un `Aviso` `info` con las lecciones que cuentan y las que no; y una
+  "Opciones" con los tiempos y las casillas del modo (`CampoCasilla`). Al final, "Crear sala"
+  (primario) con los errores generales en un `Aviso` encima.
+- **Panel de la sala** (web, F17), fuera del marco, como el lienzo: barra superior `Superficie`
+  pegajosa con "Estudio" (`enlace` chico, `ArrowLeft`), el título, las `Insignia` de modo y
+  estado, el código en `titulo3`, "Abrir proyector" (`secundario` chico, `MonitorPlay`) y
+  "Terminar sala" (`peligro` chico, `Flag`, con `Dialogo` "¿Terminar la sala?", "Todos pasarán a
+  su pantalla final y el código dejará de servir."). Debajo, una rejilla del resto y
+  `anchoInspector`: a la izquierda, el paso actual (como lo ve el proyector, en chico), con el
+  `Temporizador` y `DistribucionRespuestas` (o `TablaPosiciones`), y `BarraControlesDocente`
+  abajo; a la derecha, `ListaParticipantes`. En espera, a la izquierda `CodigoSala` `panel` y
+  "Empezar". A ritmo propio, a la izquierda `ListaParticipantes` a todo el ancho con el avance de
+  cada uno. Reconectando: `Aviso` "Reconectando…" bajo la barra y los controles deshabilitados.
+- **Proyector** (web, F17), fuera del marco y a pantalla completa (`Boton` `fantasma` chico
+  `Maximize` "Pantalla completa", que se esconde en ella): fondo `fondo` sin el ambiental,
+  `Superficie` `solido` y los tokens `proyector*`. Arriba a la izquierda, `Marca` y el título;
+  arriba a la derecha, siempre, el enlace y el código en `proyectorCuerpo`, para quien llega
+  tarde. En el centro, según la fase: **espera**, "Entra con el código" en `proyector2`,
+  `CodigoSala` `proyector` y "{n} participantes" con los nombres como `Insignia` grandes que
+  aparecen al entrar (sin animación con "reducir movimiento"); **diapositiva**, `VisorDiapositiva`
+  `proyector`; **teoría**, su título y texto en `proyectorCuerpo` (y su código en `BloqueCodigo`
+  a 24 px); **tarjeta**, `TarjetaVolteable` grande; **pregunta**, "Pregunta {n} de {t}" en
+  `seccion`, la consigna en `proyector2`, en opción múltiple sus opciones numeradas (como
+  `OpcionRespuesta` sin interacción) y, a la derecha, `Temporizador` `proyector` y "{c} de {n}
+  contestaron"; **revelada**, `DistribucionRespuestas` `proyector`; **posiciones**,
+  `TablaPosiciones` `proyector`; **pausa**, encima de todo, `Pause` y "En pausa" en `proyector2`;
+  **ritmo propio y examen**, el código y "{x} de {n} terminaron" con una `BarraProgreso` gruesa,
+  sin preguntas; **terminada**, `Podio` (juego) o "¡Gracias por participar!" en `proyector1`.
+  Nunca muestra la respuesta antes de revelar. Se anuncia cada cambio de fase.
+- **Unirse** (web y móvil, F17): la tarjeta de "Formularios" con "Unirse a una clase" en
+  `titulo1`, "Escribe el código que ves en el proyector." en `textoSuave`, `CampoCodigoSala` y
+  "Entrar" (primario a ancho completo, deshabilitado hasta tener 6 dígitos). En el móvil, debajo,
+  "Escanear QR" (`secundario` a ancho completo, `ScanLine`), que abre `EscanerQR`. En la web, el
+  encabezado lleva "En vivo" (`Radio`) entre "Mi panel" y el menú de la cuenta, con el aspecto
+  del enlace "Mi panel"; en el móvil, "Unirse a una clase" (`Boton` `secundario` chico con
+  `QrCode`) va a la derecha del título de "Explorar". Los dos, solo si la instancia tiene el aula
+  en vivo.
+- **Vista del participante** (web y móvil, F17), fuera del marco, como la lección: barra superior
+  con la X (`Boton` `fantasma` chico "Salir de la sala"), el título de la sala en `nota`, la
+  `BarraProgreso` ("Paso {n} de {t}", o "Pregunta {n} de {t}" en las preguntas) y, en un examen,
+  el `Temporizador` del tiempo total. Debajo, `EstadoSala` si aplica, el `Temporizador` de la
+  pregunta y el paso: `VisorDiapositiva` o `ActividadEnVivo`. En el juego, al revelar, la barra
+  inferior lleva también los puntos ganados, y en "posiciones" se ve `PosicionPropia`. Al final:
+  `ResultadoLeccion` sin `guardado`, con el título de la sala y "Volver" (clase y ritmo propio),
+  `PosicionPropia` `grande` (juego) o, en el examen, "Tu examen se entregó" o la lista de sus
+  preguntas con su resultado (`CircleCheck` o `CircleX` y el texto de la respuesta correcta).
+  Salir con la X durante un examen pide confirmación ("¿Salir del examen?", "El tiempo sigue
+  corriendo.", "Seguir aquí", "Salir"); en los otros modos, no.
+- **Resultados de una sala** (web, F17), en el marco: "Estudio" (`enlace` chico), el título en
+  `titulo1` con sus `Insignia` de modo y fecha, y dos `Superficie` con `TablaResultados`: "Por
+  participante" y "Por pregunta" (de la más fallada a la menos), cada una con "Exportar CSV"
+  (`secundario` chico, `Download`) a la derecha de su título.
 - **Errores de campo** debajo del campo, en `nota` color `error`, con icono.
   **Errores generales** en un `Aviso` arriba del botón principal.
 
@@ -465,6 +567,13 @@ son la base para todas las actividades; cada spec de actividad las concreta.
   hasta que la frase suena (o se sabe que no se puede oír), y luego "¡Correcto!" o "A
   repasar" con "Continuar". Escuchar y grabarse no cuentan como haber hecho algo; comprobar,
   sí.
+- **En vivo** (F17): las mismas actividades, con la prop `enVivo` (sección 4). A ritmo propio
+  se ven como en una lección. En clase guiada y juego, después de comprobar no hay "Continuar":
+  la actividad queda quieta con "Respuesta enviada" hasta que la sala revela; en el examen el
+  botón dice "Enviar respuesta" y luego "Respuesta guardada", sin colores de correcto ni
+  incorrecto. Las teclas de la sección "Teclado" siguen igual; Enter con "Respuesta enviada" no
+  hace nada. Al cambiar de paso, el foco pasa al título del paso nuevo, que se anuncia ("Pregunta
+  3 de 10" y la consigna).
 - **Arrastrar** (F11): la copia que sigue al dedo lleva `sombraElevada`. El origen va
   `atenuada` y el destino, `resaltada`. Al soltar fuera no hay animación de regreso,
   con o sin "reducir movimiento": la copia desaparece y el elemento ya está en su
@@ -517,7 +626,15 @@ son la base para todas las actividades; cada spec de actividad las concreta.
   `Mic`. Imágenes (F13): `ImageOff` (no cargó), `Pause` y `Play` (GIF), `X` (cerrar el
   visor) e `ImagePlus` (elegir imagen). Escuchar y repetir (F14): `Volume2` (escuchar),
   `Snail` (más lento), `Square` (detener), `Mic` (grabar), `VolumeX` (el audio no cargó) y
-  `FileAudio` (elegir audio).
+  `FileAudio` (elegir audio). Aula en vivo (F17): `Radio` (en vivo, clase guiada), `Gamepad2`
+  (juego), `Footprints` (ritmo propio), `ClipboardCheck` (examen), `QrCode` y `ScanLine`
+  (unirse), `Presentation` (diapositiva), `FileUp` (subir PDF), `MonitorPlay` (proyector),
+  `Maximize` (pantalla completa), `Timer` y `AlarmClock` (tiempo), `Pause` y `Play`,
+  `ChevronLeft` y `ChevronRight`, `SkipForward` (saltar), `Lock` y `LockOpen` (entrada y
+  respuestas), `Eye` (revelar), `ChartBar` (respuestas), `Repeat` (repetir), `RotateCw`
+  (voltear), `Trophy` (posiciones), `Flame` (racha), `Users`, `EyeOff` (nombre oculto), `UserX`
+  (expulsar), `Clock` (tiempo extra), `Flag` (terminar), `Download` (CSV), `Send` (enviada),
+  `Hourglass` (espera), `RefreshCw` (reconectando) y `WifiOff`.
 
 ## 7. Accesibilidad (checklist de cada pantalla)
 

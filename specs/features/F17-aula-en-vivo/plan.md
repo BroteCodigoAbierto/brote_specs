@@ -11,8 +11,8 @@ PostgreSQL antes de anunciarlo y se rehidrata de ahí tras un reinicio. Lo que b
 (`GET /vivo/salas/:id/eventos`), con la foto completa de la sala para cada quien y una
 `version`; lo que sube son **`POST` REST** validados como el resto de la API, y si el *stream*
 falla, el cliente **sondea** la misma foto. El participante recibe cada actividad **ofuscada**,
-la desofusca, la dibuja con **los mismos componentes de F03 a F12** (dos props nuevas
-opcionales) y la califica al instante; el servidor **recalifica** cada respuesta al recibirla y
+la desofusca, la dibuja con **los mismos componentes de F03 a F12** (con una prop nueva y
+opcional, `enVivo`) y la califica al instante; el servidor **recalifica** cada respuesta al recibirla y
 su resultado es el que cuenta. Las presentaciones son **PDF guardados en PostgreSQL** que cada
 cliente dibuja con **pdf.js** (en el móvil, dentro de una `WebView`). Todo se enciende con
 `AULA_EN_VIVO=1`; sin ella, nada de en vivo existe. Detalle de cada elección en
@@ -166,8 +166,8 @@ Todo bajo `/vivo` y detrás de `AULA_EN_VIVO`: sin ella, `404` (detalle en
   - `/estudio/vivo/:idSala/resultados` → `src/paginas/ResultadosSala/ResultadosSala.tsx`.
   - Encabezado: enlace "En vivo" (`Radio`) a `/vivo` si la instancia tiene el aula en vivo.
 - **Componentes**: los nuevos de `docs/diseno.md` (tabla de "Interfaz"), `ActividadEnVivo` (desofusca
-  y monta el componente del registro con `alResponder` y `retroalimentacion`) y, en los ocho
-  componentes de actividad en vivo, esas dos props opcionales (`src/actividades/tipos.ts`).
+  y monta el componente del registro con `enVivo`) y la prop opcional `enVivo`
+  (`src/actividades/tipos.ts`) en los ocho componentes de pregunta, la teoría y la tarjeta.
 - **Estado**: `useSalaEnVivo(idSala)` (hook): abre el `EventSource` con `withCredentials`,
   guarda la última foto, calcula el desfase del reloj, cambia a sondeo tras tres fallos seguidos y
   expone `{ vista, conexion, desfase, recargar }`. Las respuestas en vuelo viven en un
@@ -193,7 +193,7 @@ Todo bajo `/vivo` y detrás de `AULA_EN_VIVO`: sin ella, `404` (detalle en
     instancia tiene el aula en vivo.
 - **Componentes**: `Temporizador`, `EstadoSala`, `PosicionPropia`, `CampoCodigoSala`,
   `VisorDiapositiva` (`WebView` con pdf.js), `EscanerQR` (`expo-camera`) y `ActividadEnVivo`, y
-  las dos props nuevas en los ocho componentes de actividad.
+  la prop `enVivo` en los ocho componentes de pregunta, la teoría y la tarjeta.
 - **Almacenamiento local**: ninguno nuevo. La sala se recupera del servidor al volver.
 - **Notas**:
   - `src/servicios/eventosSala.ts`: lee el SSE con `fetch` de `expo/fetch` (cabeceras

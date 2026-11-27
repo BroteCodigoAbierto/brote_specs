@@ -159,8 +159,9 @@ Fuentes: [GHSA-wgrm-67xf-hhpq (CVE-2024-4367)](https://github.com/advisories/GHS
   (conteo, distribución, tabla, CSV); recalificarla al recibirla son microsegundos. El costo
   real son las conexiones y los `POST`, y eso es igual en cualquier diseño.
 - **Componentes**: como el cliente desofusca la actividad completa, en vivo se usan **los mismos
-  componentes de F03 a F12** con dos props nuevas y opcionales, que sin ellas se portan como
-  hoy: `alResponder(respuesta)` (manda la respuesta al comprobar) y `retroalimentacion`
+  componentes de F03 a F12** con una prop nueva y opcional, `enVivo`, que sin ella se portan
+  como hoy. Lleva `alResponder(respuesta)` (manda la respuesta al comprobar), `revelada`,
+  `bloqueada`, `respuestaInicial` (para volver a la sala ya contestada) y `retroalimentacion`
   (`"inmediata"` a ritmo propio, `"alRevelar"` en clase guiada y juego, `"alTerminar"` en el
   examen: cuándo se ve "¡Correcto!"). La vista en vivo los envuelve y no duplica su lógica de
   arrastre, teclado y accesibilidad.

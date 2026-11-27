@@ -33,14 +33,14 @@ F16; decidido con el usuario el 2026-11-27)
 - [x] T003 [specs] `.specify/memory/constitution.md` 1.1.0: el principio IV suma
   `EN_VIVO_ACTIVIDAD` y, para un tipo que es pregunta en vivo, su `RespuestaActividad` y su
   recalificación (aprobado por el usuario en el punto de control 1)
-- [ ] T004 [specs] `docs/diseno.md` sección 4: los componentes nuevos de la tabla "Interfaz" del
+- [x] T004 [specs] `docs/diseno.md` sección 4: los componentes nuevos de la tabla "Interfaz" del
   plan (`Temporizador`, `EstadoSala`, `CampoCodigoSala`, `CodigoSala`, `ListaParticipantes`,
   `BarraControlesDocente`, `DistribucionRespuestas`, `TablaPosiciones`, `Podio`,
   `PosicionPropia`, `VisorDiapositiva`, `EscanerQR`, `ActividadEnVivo`) y las props nuevas de los
-  componentes de actividad (`alResponder`, `retroalimentacion`; `volteada` en `TarjetaVolteable`)
-- [ ] T005 [specs] `docs/diseno.md` sección 4, "Editor (solo web)": `TarjetaSala`,
+  componentes de actividad (`enVivo`)
+- [x] T005 [specs] `docs/diseno.md` sección 4, "Editor (solo web)": `TarjetaSala`,
   `TarjetaPresentacion`, `CampoPdf`, `PasoLinea`, `TablaResultados`
-- [ ] T006 [specs] `docs/diseno.md` secciones 2 y 5: tokens `proyector1`, `proyector2` y
+- [x] T006 [specs] `docs/diseno.md` secciones 2 y 5: tokens `proyector1`, `proyector2` y
   `proyectorCuerpo`; patrones "Sala en vivo del docente", "Proyector", "Vista del participante",
   "Unirse" y "Armar una sala"; iconos de en vivo
 - [ ] T007 [specs] `docs/arquitectura.md`: sección "Tiempo real (F17)" con el diagrama SSE +
@@ -140,8 +140,8 @@ quickstart.md (secciones 2, 6, 9 y 12) con dos clientes de prueba.
   a usarlo
 - [ ] T048 [web] `src/hooks/useSalaEnVivo.ts`: `EventSource` con `withCredentials`, sondeo tras
   tres fallos, desfase y `conexion`
-- [ ] T049 [web] `src/actividades/tipos.ts`: `alResponder` y `retroalimentacion` opcionales
-- [ ] T050 [P] [web] `src/actividades/OpcionMultiple/OpcionMultiple.tsx` con las props nuevas
+- [ ] T049 [web] `src/actividades/tipos.ts`: la prop opcional `enVivo` (`PropsEnVivo`)
+- [ ] T050 [P] [web] `src/actividades/OpcionMultiple/OpcionMultiple.tsx` con `enVivo`
 - [ ] T051 [P] [web] `src/actividades/CompletarEspacios/CompletarEspacios.tsx`
 - [ ] T052 [P] [web] `src/actividades/Emparejar/Emparejar.tsx`
 - [ ] T053 [P] [web] `src/actividades/Clasificar/Clasificar.tsx`
@@ -149,8 +149,9 @@ quickstart.md (secciones 2, 6, 9 y 12) con dos clientes de prueba.
 - [ ] T055 [P] [web] `src/actividades/BancoPalabras/BancoPalabras.tsx`
 - [ ] T056 [P] [web] `src/actividades/GrafoCommits/GrafoCommits.tsx`
 - [ ] T057 [P] [web] `src/actividades/TerminalSimulada/TerminalSimulada.tsx`
-- [ ] T058 [P] [web] `src/componentes/TarjetaVolteable/TarjetaVolteable.tsx` y
-  `src/actividades/TarjetaMemoria/TarjetaMemoria.tsx`: `volteada` controlada
+- [ ] T058 [P] [web] `src/actividades/Teoria/Teoria.tsx` y
+  `src/actividades/TarjetaMemoria/TarjetaMemoria.tsx`: `enVivo` (sin barra a ritmo del docente;
+  la tarjeta obedece a `volteada`)
 - [ ] T059 [web] `src/contextos/ContextoImagenes.ts` y `src/componentes/ImagenCurso/ImagenCurso.tsx`:
   la ruta de las imágenes de una sala
 - [ ] T060 [web] `src/actividades/ActividadEnVivo/ActividadEnVivo.tsx` (diseno.md, sección 4)
@@ -193,8 +194,8 @@ quickstart.md con el docente, el proyector y dos participantes web.
 - [ ] T080 [P] [movil] `src/servicios/vivo.ts` y `src/utilidades/ofuscacion.ts` y
   `src/utilidades/reloj.ts`, iguales a los de la web
 - [ ] T081 [movil] `src/hooks/useSalaEnVivo.ts` (con `AppState`)
-- [ ] T082 [movil] `src/actividades/tipos.ts`: `alResponder` y `retroalimentacion` opcionales
-- [ ] T083 [P] [movil] `src/actividades/OpcionMultiple.tsx` con las props nuevas
+- [ ] T082 [movil] `src/actividades/tipos.ts`: la prop opcional `enVivo` (`PropsEnVivo`)
+- [ ] T083 [P] [movil] `src/actividades/OpcionMultiple.tsx` con `enVivo`
 - [ ] T084 [P] [movil] `src/actividades/CompletarEspacios.tsx`
 - [ ] T085 [P] [movil] `src/actividades/Emparejar.tsx`
 - [ ] T086 [P] [movil] `src/actividades/Clasificar.tsx`
@@ -202,8 +203,7 @@ quickstart.md con el docente, el proyector y dos participantes web.
 - [ ] T088 [P] [movil] `src/actividades/BancoPalabras.tsx`
 - [ ] T089 [P] [movil] `src/actividades/GrafoCommits.tsx`
 - [ ] T090 [P] [movil] `src/actividades/TerminalSimulada.tsx`
-- [ ] T091 [P] [movil] `src/componentes/TarjetaVolteable.tsx` y `src/actividades/TarjetaMemoria.tsx`:
-  `volteada` controlada
+- [ ] T091 [P] [movil] `src/actividades/Teoria.tsx` y `src/actividades/TarjetaMemoria.tsx`: `enVivo`
 - [ ] T092 [movil] `src/contextos/ContextoImagenes.ts` y `src/componentes/ImagenCurso.tsx`: la ruta
   de las imágenes de una sala
 - [ ] T093 [movil] `src/componentes/ActividadEnVivo.tsx`

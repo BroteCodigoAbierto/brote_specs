@@ -25,7 +25,7 @@ cliente dibuja con **pdf.js** (en el móvil, dentro de una `WebView`). Todo se e
 | I. La spec manda | sí | spec.md sin librerías, tablas ni endpoints; las decisiones de producto, en research.md |
 | II. Un producto, cuatro repos | sí | Contrato 0.15.0 con los tipos de la sala; copia a los tres repos |
 | III. El backend es la autoridad | sí | El cliente califica para mostrar al momento; el servidor recalifica cada respuesta y calcula puntos, tiempo y estado. Ver la nota de la ofuscación en "Excepciones" |
-| IV. Actividades extensibles | sí, amplía | `EN_VIVO_ACTIVIDAD: Record<TipoActividad, UsoEnVivo>` obliga a decidir por tipo, como `CALIFICA_ACTIVIDAD`. Un tipo nuevo que sea pregunta en vivo suma su variante de `RespuestaActividad` y su recalificación en el backend. Se propone escribirlo en la constitución (1.1.0, tarea T003) |
+| IV. Actividades extensibles | sí, amplía | `EN_VIVO_ACTIVIDAD: Record<TipoActividad, UsoEnVivo>` obliga a decidir por tipo, como `CALIFICA_ACTIVIDAD`. Un tipo nuevo que sea pregunta en vivo suma su variante de `RespuestaActividad` y su recalificación en el backend. Escrito en la constitución 1.1.0 |
 | V. Estados explícitos | sí | Cada pantalla con cargando, con datos, vacío, error, **reconectando** y, en el móvil, sin conexión |
 | VI. Dependencias justificadas | sí | Cinco paquetes, en "Dependencias nuevas" |
 | VII. Estilo propio | sí | Identificadores en español, `function`, sin `enum` |

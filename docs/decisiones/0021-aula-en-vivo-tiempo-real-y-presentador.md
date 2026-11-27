@@ -1,6 +1,6 @@
 # 0021. Aula en vivo: tiempo real, estado de la sala, presentador y calificación
 
-**Estado**: Propuesta (se acepta con el plan de F17) · **Fecha**: 2026-11-27
+**Estado**: Aceptada · **Fecha**: 2026-11-27
 
 ## Contexto
 
@@ -71,6 +71,6 @@ una por una, el 2026-11-27.
 - Cada dispositivo interpreta el PDF del docente; por eso pdf.js va fijo, endurecido y se
   actualiza ante avisos de seguridad.
 - Agregar un tipo de actividad obliga a decidir su `EN_VIVO_ACTIVIDAD` y, si es pregunta, su
-  `RespuestaActividad` y su recalificación (se propone escribirlo en el principio IV).
+  `RespuestaActividad` y su recalificación (constitución 1.1.0, principio IV).
 - Una sala vive en un solo proceso: para varias instancias haría falta un canal entre ellas
   (Redis, o `LISTEN/NOTIFY` sin *pooler*), con una decisión nueva.

@@ -28,11 +28,11 @@ F16; decidido con el usuario el 2026-11-27)
 
 - [x] T001 [specs] Crear `feature/F17-aula-en-vivo` desde `main` y commitear spec, plan, research,
   data-model, contracts, quickstart, tasks y checklist
-- [ ] T002 [specs] `docs/decisiones/0021-aula-en-vivo-tiempo-real-y-presentador.md` a "Aceptada"
+- [x] T002 [specs] `docs/decisiones/0021-aula-en-vivo-tiempo-real-y-presentador.md` a "Aceptada"
   y su fila en `docs/decisiones/README.md`
-- [ ] T003 [specs] `.specify/memory/constitution.md` 1.1.0: el principio IV suma
+- [x] T003 [specs] `.specify/memory/constitution.md` 1.1.0: el principio IV suma
   `EN_VIVO_ACTIVIDAD` y, para un tipo que es pregunta en vivo, su `RespuestaActividad` y su
-  recalificación (solo con el OK del usuario en el punto de control 1)
+  recalificación (aprobado por el usuario en el punto de control 1)
 - [ ] T004 [specs] `docs/diseno.md` sección 4: los componentes nuevos de la tabla "Interfaz" del
   plan (`Temporizador`, `EstadoSala`, `CampoCodigoSala`, `CodigoSala`, `ListaParticipantes`,
   `BarraControlesDocente`, `DistribucionRespuestas`, `TablaPosiciones`, `Podio`,

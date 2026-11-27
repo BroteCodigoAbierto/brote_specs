@@ -29,3 +29,4 @@ mismo y para poder explicar el proyecto.
 | [0017](0017-audios-en-postgresql.md) | Audios de los cursos en PostgreSQL | Aceptada |
 | [0018](0018-moderacion-en-mi-panel.md) | Moderación de cursos en "Mi panel" | Aceptada |
 | [0019](0019-catalogo-sin-cursos-completados.md) | El catálogo no muestra los cursos completados | Aceptada |
+| [0021](0021-aula-en-vivo-tiempo-real-y-presentador.md) | Aula en vivo: tiempo real, estado de la sala, presentador y calificación | Aceptada |

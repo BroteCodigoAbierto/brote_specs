@@ -62,6 +62,12 @@ no confiable. El prototipo insertaba el contenido con `innerHTML`.
   formulario en el editor) y su componente en el móvil. Ningún otro código
   debe cambiar: el reproductor de lecciones busca el componente en un registro
   `tipo → componente`.
+- Cada tipo decide en el contrato cómo se usa en una sala en vivo
+  (`EN_VIVO_ACTIVIDAD`: pregunta, contenido o no). Si es pregunta, agregarlo
+  también es su variante de `RespuestaActividad` en el contrato, su
+  recalificación en el backend y que su componente mande la respuesta
+  (`alResponder`) y respete cuándo se muestra el resultado
+  (`retroalimentacion`) en la web y en el móvil (F17, decisión 0021).
 - La vista previa del editor usa el mismo componente que ve el alumno.
 
 *Por qué*: es lo que mejor funcionó en el prototipo y es lo que más va a
@@ -139,4 +145,4 @@ El detalle está en `docs/flujo-trabajo.md`.
 - Los requisitos de las materias de la universidad **no** viven aquí; están en
   `academico/materias.md` y no cambian la arquitectura.
 
-**Versión**: 1.0.0 | **Ratificada**: 2026-10-14 | **Última modificación**: 2026-10-14
+**Versión**: 1.1.0 | **Ratificada**: 2026-10-14 | **Última modificación**: 2026-11-27

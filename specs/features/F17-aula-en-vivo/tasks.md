@@ -139,57 +139,69 @@ con 300: 37 ms, 53 ms, 1500 de 1500 y 0 errores (cliente y API en la misma compu
 
 ## Fase 3 (etapa C): Web (brote_web_react)
 
-- [ ] T044 [web] `package.json`: `pdfjs-dist` (la misma versión) y `uqr`
-- [ ] T045 [P] [web] `src/servicios/vivo.ts` (todas las rutas de `/vivo`) y `aulaEnVivo` de
+- [x] T044 [web] `package.json`: `pdfjs-dist` (la misma versión) y `uqr`
+- [x] T045 [P] [web] `src/servicios/vivo.ts` (todas las rutas de `/vivo`) y `aulaEnVivo` de
   `src/servicios/configuracion.ts` disponible donde ya se lee la configuración
-- [ ] T046 [P] [web] `src/utilidades/ofuscacion.ts` y `src/utilidades/reloj.ts` (desfase y tiempo
+- [x] T046 [P] [web] `src/utilidades/ofuscacion.ts` y `src/utilidades/reloj.ts` (desfase y tiempo
   restante), con los ejemplos de las pruebas del backend
-- [ ] T047 [P] [web] `src/utilidades/csv.ts` con lo de `src/paginas/Estudio/Estudio.tsx`, que pasa
+- [x] T047 [P] [web] `src/utilidades/csv.ts` con lo de `src/paginas/Estudio/Estudio.tsx`, que pasa
   a usarlo
-- [ ] T048 [web] `src/hooks/useSalaEnVivo.ts`: `EventSource` con `withCredentials`, sondeo tras
+- [x] T048 [web] `src/hooks/useSalaEnVivo.ts`: `EventSource` con `withCredentials`, sondeo tras
   tres fallos, desfase y `conexion`
-- [ ] T049 [web] `src/actividades/tipos.ts`: la prop opcional `enVivo` (`PropsEnVivo`)
-- [ ] T050 [P] [web] `src/actividades/OpcionMultiple/OpcionMultiple.tsx` con `enVivo`
-- [ ] T051 [P] [web] `src/actividades/CompletarEspacios/CompletarEspacios.tsx`
-- [ ] T052 [P] [web] `src/actividades/Emparejar/Emparejar.tsx`
-- [ ] T053 [P] [web] `src/actividades/Clasificar/Clasificar.tsx`
-- [ ] T054 [P] [web] `src/actividades/Ordenar/Ordenar.tsx`
-- [ ] T055 [P] [web] `src/actividades/BancoPalabras/BancoPalabras.tsx`
-- [ ] T056 [P] [web] `src/actividades/GrafoCommits/GrafoCommits.tsx`
-- [ ] T057 [P] [web] `src/actividades/TerminalSimulada/TerminalSimulada.tsx`
-- [ ] T058 [P] [web] `src/actividades/Teoria/Teoria.tsx` y
+- [x] T049 [web] `src/actividades/tipos.ts`: la prop opcional `enVivo` (`PropsEnVivo`)
+- [x] T050 [P] [web] `src/actividades/OpcionMultiple/OpcionMultiple.tsx` con `enVivo`
+- [x] T051 [P] [web] `src/actividades/CompletarEspacios/CompletarEspacios.tsx`
+- [x] T052 [P] [web] `src/actividades/Emparejar/Emparejar.tsx`
+- [x] T053 [P] [web] `src/actividades/Clasificar/Clasificar.tsx`
+- [x] T054 [P] [web] `src/actividades/Ordenar/Ordenar.tsx`
+- [x] T055 [P] [web] `src/actividades/BancoPalabras/BancoPalabras.tsx`
+- [x] T056 [P] [web] `src/actividades/GrafoCommits/GrafoCommits.tsx`
+- [x] T057 [P] [web] `src/actividades/TerminalSimulada/TerminalSimulada.tsx`
+- [x] T058 [P] [web] `src/actividades/Teoria/Teoria.tsx` y
   `src/actividades/TarjetaMemoria/TarjetaMemoria.tsx`: `enVivo` (sin barra a ritmo del docente;
   la tarjeta obedece a `volteada`)
-- [ ] T059 [web] `src/contextos/ContextoImagenes.ts` y `src/componentes/ImagenCurso/ImagenCurso.tsx`:
+- [x] T059 [web] `src/contextos/ContextoImagenes.ts` y `src/componentes/ImagenCurso/ImagenCurso.tsx`:
   la ruta de las imágenes de una sala
-- [ ] T060 [web] `src/actividades/ActividadEnVivo/ActividadEnVivo.tsx` (diseno.md, sección 4)
-- [ ] T061 [P] [web] `src/componentes/Temporizador/` (sección 4; anuncios y reducir movimiento)
-- [ ] T062 [P] [web] `src/componentes/EstadoSala/` y `src/componentes/PosicionPropia/`
-- [ ] T063 [P] [web] `src/componentes/CampoCodigoSala/` y `src/componentes/CodigoSala/` (QR con
+- [x] T060 [web] `src/actividades/ActividadEnVivo/ActividadEnVivo.tsx` (diseno.md, sección 4)
+- [x] T061 [P] [web] `src/componentes/Temporizador/` (sección 4; anuncios y reducir movimiento)
+- [x] T062 [P] [web] `src/componentes/EstadoSala/` y `src/componentes/PosicionPropia/`
+- [x] T063 [P] [web] `src/componentes/CampoCodigoSala/` y `src/componentes/CodigoSala/` (QR con
   `uqr`)
-- [ ] T064 [P] [web] `src/componentes/VisorDiapositiva/` (pdf.js con `import()`, endurecido, texto
+- [x] T064 [P] [web] `src/componentes/VisorDiapositiva/` (pdf.js con `import()`, endurecido, texto
   para el lector de pantalla)
-- [ ] T065 [P] [web] `src/componentes/ListaParticipantes/` y
+- [x] T065 [P] [web] `src/componentes/ListaParticipantes/` y
   `src/componentes/BarraControlesDocente/`
-- [ ] T066 [P] [web] `src/componentes/DistribucionRespuestas/`, `src/componentes/TablaPosiciones/`
+- [x] T066 [P] [web] `src/componentes/DistribucionRespuestas/`, `src/componentes/TablaPosiciones/`
   y `src/componentes/Podio/`
-- [ ] T067 [P] [web] `src/componentes/TarjetaSala/`, `src/componentes/TarjetaPresentacion/` y
+- [x] T067 [P] [web] `src/componentes/TarjetaSala/`, `src/componentes/TarjetaPresentacion/` y
   `src/componentes/CampoPdf/`
-- [ ] T068 [P] [web] `src/componentes/PasoLinea/` y `src/componentes/TablaResultados/`
-- [ ] T069 [web] `src/paginas/Estudio/SeccionEnVivo.tsx` y la pestaña "En vivo" en
+- [x] T068 [P] [web] `src/componentes/PasoLinea/` y `src/componentes/TablaResultados/`
+- [x] T069 [web] `src/paginas/Estudio/SeccionEnVivo.tsx` y la pestaña "En vivo" en
   `src/paginas/Estudio/Estudio.tsx`, con subir presentación (diseno.md, "Sala en vivo del docente")
-- [ ] T070 [web] `src/paginas/Estudio/Estudio.tsx`: "Clase en vivo" en la tarjeta de cada aula
-- [ ] T071 [web] `src/paginas/ArmarSala/ArmarSala.tsx` (diseno.md, "Armar una sala")
-- [ ] T072 [web] `src/paginas/PanelSala/PanelSala.tsx` (diseno.md, "Sala en vivo del docente")
-- [ ] T073 [web] `src/paginas/Proyector/Proyector.tsx` (diseno.md, "Proyector")
-- [ ] T074 [web] `src/paginas/UnirseSala/UnirseSala.tsx` (diseno.md, "Unirse")
-- [ ] T075 [web] `src/paginas/SalaParticipante/SalaParticipante.tsx` (diseno.md, "Vista del
+- [x] T070 [web] `src/paginas/Estudio/Estudio.tsx`: "Clase en vivo" en la tarjeta de cada aula
+- [x] T071 [web] `src/paginas/ArmarSala/ArmarSala.tsx` (diseno.md, "Armar una sala")
+- [x] T072 [web] `src/paginas/PanelSala/PanelSala.tsx` (diseno.md, "Sala en vivo del docente")
+- [x] T073 [web] `src/paginas/Proyector/Proyector.tsx` (diseno.md, "Proyector")
+- [x] T074 [web] `src/paginas/UnirseSala/UnirseSala.tsx` (diseno.md, "Unirse")
+- [x] T075 [web] `src/paginas/SalaParticipante/SalaParticipante.tsx` (diseno.md, "Vista del
   participante"), con las respuestas en vuelo en un `useReducer`
-- [ ] T076 [web] `src/paginas/ResultadosSala/ResultadosSala.tsx` con los dos CSV
-- [ ] T077 [web] `src/rutas.tsx` y el enlace "En vivo" de `src/componentes/Layout/Layout.tsx`
+- [x] T076 [web] `src/paginas/ResultadosSala/ResultadosSala.tsx` con los dos CSV
+- [x] T077 [web] `src/rutas.tsx` y el enlace "En vivo" de `src/componentes/Layout/Layout.tsx`
 
 **Verificación C**: `npm run build && npm run lint`, `npx prettier --check` sobre lo cambiado, y
 quickstart.md con el docente, el proyector y dos participantes web.
+
+**Hecho (2026-11-30)**: build, lint y Prettier en verde. Prueba manual en Chrome con el docente y
+el proyector en `127.0.0.1:5174`, un participante web en `localhost:5173` (dos sesiones) y un
+segundo participante por script que contesta mal: subir PDF (no es PDF, 201 páginas, el bueno),
+armar una clase guiada con diapositivas y la lección "Todo en vivo" (con "Contar como avance"),
+seguir al presentador, voltear, las 8 preguntas (enviada, cerrar al responder todos, mostrar
+respuestas, revelar, repetir, cerrar respuestas sin contestar, pausa), resultados y los dos CSV;
+juego (tiempo, últimos segundos, puntos, racha, posiciones, cierre por tiempo, podio); examen
+(tiempo total con +50 %, enviar, salir con confirmación, recargar a la mitad, entrega, resultados
+por pregunta); ritmo propio (diapositiva con "Continuar", pregunta vencida, resultado al momento);
+unirse (enlace, docente de la sala, código que no existe); reiniciar la API a mitad de la sala;
+tema claro y variante editorial del panel.
 
 ---
 

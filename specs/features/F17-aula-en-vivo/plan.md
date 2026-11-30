@@ -193,10 +193,18 @@ Todo bajo `/vivo` y detrás de `AULA_EN_VIVO`: sin ella, `404` (detalle en
   la API sobre `pedir`.
 - **Notas**:
   - `pdfjs-dist` se carga con `import()` solo en `VisorDiapositiva` y al subir una presentación;
-    el *worker* lo resuelve Vite. Siempre `isEvalSupported: false`, solo `canvas` y el texto de
-    la página para el lector de pantalla.
+    el *worker* lo resuelve Vite (`src/utilidades/pdf.ts`). Solo `canvas` y el texto de la página
+    para el lector de pantalla, sin capa de texto, formularios, enlaces ni XFA. La opción
+    `isEvalSupported` ya no existe en pdf.js 6 (esa versión no evalúa código para las fuentes).
+    Los bytes del PDF los trae `traerArchivoPresentacion` con la cookie; pdf.js no hace la petición.
   - El CSV de F16 (`escaparCsv` y la descarga en `Estudio.tsx`) pasa a `src/utilidades/csv.ts`
-    y lo usan las aulas y los resultados de la sala.
+    y lo usan las aulas y los resultados de la sala. Ahora un texto que empieza con `=`, `+`, `-`
+    o `@` lleva un apóstrofo delante, para que la hoja de cálculo no lo lea como fórmula (los
+    nombres de cuenta los escribe cualquiera).
+  - Un curso publicado se arma con sus rutas públicas (`/cursos/:id` y sus lecciones); uno sin
+    publicar del docente, con las del editor (el editor no abre un curso publicado).
+  - En el examen, enviar pasa solo a la siguiente pregunta (lo hace el servidor), así que
+    "Respuesta guardada" queda 2,5 s como banda (`EstadoSala` `guardada`) encima de la siguiente.
   - `src/utilidades/ofuscacion.ts` y `src/utilidades/reloj.ts` (desfase y tiempo restante).
   - El QR se dibuja como SVG con `uqr`.
 
